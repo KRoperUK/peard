@@ -26,7 +26,7 @@
 # Digest-pinned (the repo's convention): the tag is kept in the comment so
 # Dependabot can still see and bump it, but the build resolves the exact image
 # by digest so a retag upstream cannot change what we build.
-FROM golang:1.27.4-alpine@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280 AS commit
+FROM golang:1.27.5-alpine@sha256:116c17d8c68fa18fe4d06e6701246279c4640780f2b45d91282fa33b3bc8e3b1 AS commit
 
 WORKDIR /repo
 
@@ -49,7 +49,7 @@ RUN git config --global --add safe.directory /repo; \
     cat /commit.txt
 
 # --- build ------------------------------------------------------------------
-FROM golang:1.27.4-alpine@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280 AS build
+FROM golang:1.27.5-alpine@sha256:116c17d8c68fa18fe4d06e6701246279c4640780f2b45d91282fa33b3bc8e3b1 AS build
 
 WORKDIR /src
 
@@ -78,7 +78,7 @@ RUN CGO_ENABLED=0 GOOS=linux go build -trimpath \
 
 # --- runtime ----------------------------------------------------------------
 # Digest-pinned; the tag stays in the comment for Dependabot.
-FROM alpine:3.24@sha256:be2656061b536c1883c4034790e21d0a09c5aaaf51968b89368a3c0371ea2c9a
+FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
 
 # ca-certificates is required, not optional: the server makes outbound TLS calls
 # to Apple's JWKS (identity-token and notification verification), to APNs, and to
